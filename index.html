@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pre-sale pool — Claim fee mode</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'/%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Claim fee mode</h1>
+      <p class="muted">
+        Read and update <code>claim_fee_mode</code> for a pool (on-chain
+        <code>set_claim_fee_mode</code>). Connect Phantom as the
+        <strong>pool owner</strong> to update.
+      </p>
+
+      <section class="row">
+        <label for="cluster">RPC</label>
+        <select id="cluster">
+          <option value="https://api.devnet.solana.com" selected>Devnet</option>
+          <option value="https://api.mainnet-beta.solana.com">Mainnet-beta</option>
+        </select>
+      </section>
+
+      <section class="row">
+        <button type="button" id="btnConnect">Connect Phantom</button>
+        <span id="walletLabel" class="muted">Not connected</span>
+      </section>
+
+      <section class="row">
+        <label for="poolIndex">Pool index</label>
+        <input id="poolIndex" type="number" min="0" max="65535" value="0" />
+      </section>
+
+      <section class="actions">
+        <button type="button" id="btnLoad">Load pool</button>
+      </section>
+
+      <section id="status" class="status muted" aria-live="polite"></section>
+
+      <section id="result" class="result hidden">
+        <h2>Pool metadata</h2>
+        <dl>
+          <dt>Pool metadata PDA</dt>
+          <dd><code id="outPda"></code></dd>
+          <dt>Owner</dt>
+          <dd><code id="outOwner"></code></dd>
+          <dt>Claim fee mode</dt>
+          <dd id="outMode"></dd>
+        </dl>
+
+        <h2>Update mode</h2>
+        <p class="muted small">
+          <strong>OFF (0)</strong>: Token-2022 transfer fee on sale mint blocks claim unless inactive.<br />
+          <strong>ON (1)</strong>: Gross-up claim transfer so user receives net entitlement (see program).
+        </p>
+        <div class="row">
+          <label><input type="radio" name="mode" value="0" /> OFF (0)</label>
+          <label><input type="radio" name="mode" value="1" /> ON (1)</label>
+        </div>
+        <button type="button" id="btnUpdate" disabled>Update mode</button>
+        <p id="ownerHint" class="muted small hidden"></p>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
